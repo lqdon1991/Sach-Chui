@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sách Chửi</title>
+<meta name="claude:search" content="Sách Chửi là ứng dụng học tư duy phát triển bản thân mỗi ngày 1%: mỗi ngày một thẻ bài học gồm trích dẫn ngắn từ sách, lời giải thích và một việc 2 phút, kèm ôn lại thẻ cũ kiểu flashcard. Người dùng điểm danh đọc sách, giữ chuỗi ngày với thẻ miễn tử, xem điểm thói quen và bị nhắc đọc bằng giọng Gen Z cà khịa ba mức. Giống app theo dõi thói quen kiểu streak kết hợp ôn tập trích dẫn sách.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f1,#0b1a14);--ink:light-dark(#10231b,#e8f0ea);--muted:light-dark(#4c6157,#9fb5a9);--green:#0f3d2e;--card:light-dark(#fff,#13281f);--line:light-dark(#d5ded8,#24402f);--hot:#ff5a1f;--ice:#3aa0d8;--soft:light-dark(#eef8d8,#1d3a22);--btn:light-dark(#0f3d2e,#c8f169);--btnInk:light-dark(#fff,#10231b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit}
+button{min-height:44px;border-radius:12px;border:0;padding:0 18px;font-weight:600;cursor:pointer;background:var(--btn);color:var(--btnInk)}
+button.ghost{background:transparent;color:inherit;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 35%,transparent)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--green);color:#eaf6ee;padding:28px 0 0}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+.sub{margin:6px 0 0;color:#b9d6c4;max-width:60ch}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px;color:#b9d6c4}
+.seg{display:flex;border-radius:12px;overflow:hidden;border:1px solid #3d6b55}
+.seg button{border-radius:0;background:transparent;color:#eaf6ee;padding:0 12px;font-weight:600}
+.seg button[aria-pressed=true]{background:#eaf6ee;color:var(--green)}
+input[type=time]{min-height:44px;border-radius:12px;border:1px solid #3d6b55;background:#eaf6ee;color:#10231b;padding:0 10px;font-size:16px}
+.roast{margin-top:22px;background:var(--hot);color:#1a0b04;border-radius:18px 18px 0 0;padding:18px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.roast.party{background:#c8f169}
+.roast p{margin:0;flex:1 1 280px;font-size:clamp(17px,2.4vw,21px);font-weight:800;line-height:1.3}
+.roast button{background:#1a0b04;color:#fff}
+main{padding:24px 0 48px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.col{display:grid;gap:20px;align-content:start}
+.lab{font-size:14px;color:var(--muted);font-weight:600;margin:0 0 6px}
+.qt{font-size:clamp(22px,3vw,30px);line-height:1.25;font-weight:800;margin:6px 0 4px}
+.en{color:var(--muted);font-style:italic;margin:0 0 4px;font-size:15px}
+.src{font-size:13px;color:var(--muted);margin:0 0 16px}
+.exp p{margin:0 0 10px}
+.do{margin-top:14px;border-radius:14px;background:var(--soft);padding:14px 16px}
+.do b{display:block;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+input[type=text],input[type=number]{font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+input[type=text]{flex:1 1 240px}input[type=number]{width:110px}
+.done{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--green);color:#eaf6ee}
+.ask{background:var(--soft);border-radius:18px;padding:18px 20px}
+.ask p{margin:0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
+.stat b{display:block;font-size:clamp(30px,5vw,42px);line-height:1;font-weight:800}
+.stat span{font-size:13px;color:var(--muted)}
+.stat.hot b{color:var(--hot)}.stat.ice b{color:var(--ice)}
+.heat{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:8px}
+.heat i{aspect-ratio:1;border-radius:5px;background:var(--line)}
+.heat i.on{background:var(--hot)}.heat i.fz{background:var(--ice)}
+.heat i.today{outline:2px solid var(--ink);outline-offset:1px}
+.key{font-size:13px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+svg{display:block;width:100%;height:140px}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+.bar div{height:100%;background:var(--hot)}
+.timer{font-size:44px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.cloze{font-size:20px;font-weight:800;line-height:1.35;margin:6px 0}
+.cloze mark{background:var(--soft);color:inherit;padding:0 4px;border-radius:6px}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+details.lock summary{color:var(--muted);cursor:default;list-style:none}
+details p{margin:8px 0}
+.tag{font-size:12px;font-weight:600;background:var(--soft);border-radius:99px;padding:2px 8px;margin-left:6px}
+h2{font-size:22px;margin:0 0 10px;line-height:1.2}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.roast.party p{animation:pop .6s ease-out}@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:none}}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Sách Chửi</h1>
+    <p class="sub">Lên 1% mỗi ngày. Mỗi ngày một thẻ tư duy, một việc 2 phút, ôn lại một thẻ cũ. Không cần làm lớn, chỉ cần không bỏ ngày nào.</p>
+   </div>
+   <div class="ctl">
+    <span>Giọng</span>
+    <div class="seg" id="tone" role="group" aria-label="Mức độ gắt của lời nhắc">
+     <button type="button" data-t="nhe">Nhẹ</button><button type="button" data-t="gat">Gắt</button><button type="button" data-t="bodoi">Bố đời</button>
+    </div>
+    <label for="rem">Giờ đọc</label>
+    <input type="time" id="rem" value="21:00">
+   </div>
+  </div>
+  <div class="roast" id="roastBox" role="status">
+   <p id="roast">Đang load sự thật phũ phàng...</p>
+   <button id="again" type="button">Chửi câu khác</button>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="grid">
+  <div class="col">
+   <section class="ask" id="yq" hidden aria-label="Kiểm tra việc hôm qua">
+    <p class="lab">Hôm qua m hứa làm</p>
+    <p id="yqA" style="font-weight:600"></p>
+    <div class="row"><button type="button" id="yqY">Làm rồi</button><button type="button" class="ghost" id="yqN">Chưa làm</button></div>
+   </section>
+
+   <section class="card" aria-labelledby="qt">
+    <p class="lab" id="lessonNo">Bài hôm nay</p>
+    <p class="qt" id="qt"></p>
+    <p class="en" id="en"></p>
+    <p class="src" id="src"></p>
+    <div class="exp" id="exp"></div>
+    <div class="do"><b>Việc 2 phút hôm nay</b><span id="act"></span></div>
+    <form id="ck">
+     <div class="row">
+      <input type="text" id="note" maxlength="300" placeholder="1 câu m rút ra hôm nay (không bắt buộc)" aria-label="Điều rút ra hôm nay">
+      <input type="number" id="pages" min="0" max="500" inputmode="numeric" placeholder="Số trang" aria-label="Số trang đã đọc hôm nay">
+     </div>
+     <div class="row"><button type="submit" id="ckBtn">Đọc xong, điểm danh</button></div>
+    </form>
+    <div class="done" id="done" hidden><b id="doneT"></b><div id="doneN"></div>
+     <div class="row"><button class="ghost" type="button" id="undo">Huỷ điểm danh hôm nay</button></div>
+    </div>
+   </section>
+
+   <section class="card" id="rv" hidden aria-labelledby="rvT">
+    <h2 id="rvT">Ôn 1 thẻ cũ</h2>
+    <p class="note" id="rvSrc" style="margin:0"></p>
+    <p class="cloze" id="rvQ"></p>
+    <div class="row" id="rvShowRow"><button type="button" class="ghost" id="rvShow">Hiện đáp án</button></div>
+    <div id="rvAns" hidden>
+     <p>Đáp án: <b id="rvK"></b></p>
+     <div class="row" style="margin-top:8px"><button type="button" id="rvOk">Nhớ</button><button type="button" class="ghost" id="rvNo">Quên</button></div>
+    </div>
+    <p id="rvDone" hidden style="margin:8px 0 0;font-weight:600"></p>
+    <p class="note">Nhớ thì thẻ lâu mới quay lại (3, 7, 14, 30 ngày). Quên thì mai hỏi lại.</p>
+   </section>
+  </div>
+
+  <div class="col">
+   <section class="card" aria-label="Tiến độ">
+    <div class="stats">
+     <div class="stat hot"><b id="sk">0</b><span>ngày liên tiếp · dài nhất <span id="best">0</span></span></div>
+     <div class="stat"><b id="sc">0</b><span>điểm thói quen /100</span></div>
+     <div class="stat ice"><b id="fz">0</b><span>thẻ miễn tử (tối đa 2)</span></div>
+     <div class="stat"><b id="tp">0</b><span>trang đã đọc</span></div>
+    </div>
+    <p class="note" id="nextFz"></p>
+    <p class="lab" style="margin-top:16px">30 ngày gần nhất</p>
+    <div class="heat" id="heat"></div>
+    <div class="key"><span><i style="background:var(--hot)"></i>đã điểm danh</span><span><i style="background:var(--ice)"></i>thẻ miễn tử cứu</span><span><i style="background:var(--line)"></i>bỏ lỡ</span></div>
+    <p class="lab" style="margin-top:16px" id="curveT"></p>
+    <svg id="curve" role="img" aria-label="Đường cong 1,01 mũ số ngày"></svg>
+    <p class="note" id="curveN"></p>
+   </section>
+   <section class="card" aria-labelledby="tmT">
+    <h2 id="tmT">Bấm 2 phút, làm luôn</h2>
+    <div class="row" style="margin-top:0"><span class="timer" id="tm">2:00</span><button type="button" id="tmBtn">Bắt đầu</button><button class="ghost" type="button" id="tmRe">Đặt lại</button></div>
+    <p class="note">Mở sách, đọc 1 trang. Hết 2 phút muốn đọc tiếp thì cứ đọc, không thì nghỉ, vẫn tính là thắng.</p>
+   </section>
+  </div>
+ </div>
+
+ <section class="card" style="margin-top:20px" aria-labelledby="libT">
+  <h2 id="libT">Thư viện bài học</h2>
+  <div class="bar"><div id="libBar" style="width:0"></div></div>
+  <p class="note" id="libN" style="margin-bottom:8px"></p>
+  <div id="lib"></div>
+  <p class="note" id="sync"></p>
+ </section>
+</main>
+
+<script>
+{
+const B=[
+{id:"b1",o:1,t:"Sức mạnh của 1%",q:"Thói quen là lãi kép của việc tự hoàn thiện bản thân.",k:"lãi kép",en:"“Habits are the compound interest of self-improvement.”",s:"Thói quen nguyên tử, Chương 1",
+x:["Mỗi ngày tốt lên 1%, sau 1 năm m mạnh lên gần 37 lần. Mỗi ngày kém đi 1%, sau 1 năm m còn khoảng 0,03, gần như về 0.","Một ngày chẳng khác gì. Nhưng thời gian không bỏ sót ngày nào, nó cộng dồn tất cả. Đây là lý do app này chỉ hỏi m một câu: hôm nay có làm không?"],a:"Viết ra 1 việc nhỏ xíu m sẽ làm mỗi ngày, nhỏ tới mức không có cớ để bỏ."},
+{id:"b2",o:2,t:"1% đi xuống: giải cứu rẻ tiền",q:"Thời gian khuếch đại khoảng cách giữa thành công và thất bại.",k:"khuếch đại",en:"“Time magnifies the margin between success and failure.”",s:"Thói quen nguyên tử, Chương 1",
+x:["Ở lớp Đôn học bài “4 cạm bẫy vô hình”. Bẫy đầu tiên là giải cứu rẻ tiền: video ngắn, game, lướt mạng, ngốn 2–4 tiếng mỗi ngày mà không để lại gì.","Đó chính là 1% đi xuống. Ngày nào cũng trừ một chút mà mình không hề thấy. Thói quen tốt thì thời gian là đồng minh, thói quen xấu thì thời gian là kẻ thù."],a:"Mở phần thời gian sử dụng màn hình trên điện thoại, nhìn thẳng con số hôm qua. Không cần sửa ngay, chỉ cần nhìn."},
+{id:"b3",o:3,t:"Đội xe đạp Anh",q:"Cải thiện mỗi thứ một chút xíu, cộng lại thành khác biệt lớn.",k:"một chút xíu",en:"Ý chính về “aggregation of marginal gains”",s:"Thói quen nguyên tử, Chương 1 (diễn ý)",
+x:["Đội đua xe đạp Anh gần 100 năm hầu như không thắng giải lớn. Rồi họ cải thiện từng thứ nhỏ: yên xe, gối ngủ, cách rửa tay để bớt ốm. Vài năm sau họ thắng liên tục.","Không có cú lật kèo thần kỳ nào. Chỉ là rất nhiều cái 1% cộng lại."],a:"Chọn 1 thứ nhỏ trong ngày (bàn làm việc, giờ ngủ, chỗ để sách) và làm nó tốt hơn 1%."},
+{id:"b4",o:4,t:"Bình nguyên tiềm năng ẩn",q:"Viên đá không tan ở −1 độ. Nó tan ở 0 độ, nhưng cả quãng trước đó không hề vô ích.",k:"0 độ",en:"Ý chính về “Plateau of Latent Potential”",s:"Thói quen nguyên tử, Chương 1 (diễn ý)",
+x:["Clear kể chuyện viên đá lạnh: tăng từ −5 lên −1 độ, nhìn không có gì thay đổi. Tới 0 độ thì nó bắt đầu tan. Công sức không mất, nó đang được tích lại.","Thói quen cũng vậy. Tuần đầu, tháng đầu thường chưa thấy gì. Người bỏ cuộc hay bỏ đúng ở đoạn này, ngay trước điểm bùng nổ."],a:"Ghi vào ô bên dưới: điều gì m từng bỏ giữa chừng vì “chưa thấy kết quả”?"},
+{id:"b5",o:5,t:"Hệ thống hơn mục tiêu",q:"Bạn không vươn lên tới tầm mục tiêu, bạn rơi xuống đúng tầm hệ thống của mình.",k:"hệ thống",en:"“You do not rise to the level of your goals. You fall to the level of your systems.”",s:"Thói quen nguyên tử, Chương 1",
+x:["Người thắng và người thua thường có chung một mục tiêu. Khác nhau ở hệ thống mỗi ngày.","Mục tiêu cho m hướng đi. Hệ thống mới đưa m tới nơi. Thích mục tiêu thì đặt, nhưng thời gian thì dồn vào hệ thống."],a:"Lấy 1 mục tiêu đang có, viết ra 1 việc lặp lại mỗi ngày phục vụ nó."},
+{id:"b6",o:6,t:"Kaizen kiểu Nhật",q:"Cải tiến liên tục, mỗi ngày tốt hơn một chút.",k:"liên tục",en:"Tinh thần Kaizen",s:"Từ 12 năm Đôn sống ở Nhật",
+x:["Học sinh tiểu học Nhật tự dọn lớp, lau hành lang, chia nhau trực nhật. Không ai giảng “con phải sạch sẽ”, người ta cho một nề nếp và để làm mỗi ngày.","Nhiều doanh nghiệp gia đình Nhật sống qua cả trăm năm, có nơi như Kongō Gumi hơn 1.400 năm. Thứ họ để lại không chỉ là tài sản, mà là cách vận hành."],a:"Dọn đúng 1 góc nhỏ (ngăn bàn, màn hình desktop, ví) trong 2 phút."},
+{id:"b7",o:7,t:"Đúng – Đủ – Đều",q:"Không viện cớ, không trì hoãn, không làm theo cảm xúc.",k:"trì hoãn",en:"Ba chữ giữ kỷ luật",s:"Bài học trên lớp của Đôn",
+x:["Đúng việc, đủ lượng, đều mỗi ngày. Ba chữ này chính là hệ thống, gói gọn.","Cảm xúc lên xuống thất thường. Nề nếp thì không. Ngày lười nhất mà vẫn làm bản tối thiểu, đó là ngày giữ được chuỗi."],a:"Hôm nay làm bản tối thiểu thôi cũng được, nhưng phải làm."},
+{id:"b8",o:8,t:"Việc 2 phút thì làm luôn",q:"Việc gì làm xong trong 2 phút thì làm ngay.",k:"làm ngay",en:"Quy tắc 2 phút (David Allen, Getting Things Done)",s:"Mentor của Đôn dạy",
+x:["Để lại sau, việc nhỏ vẫn lởn vởn trong đầu như một tab trình duyệt không chịu đóng. Mở 20 tab như vậy thì máy nào cũng đơ, não cũng thế.","Trả lời một tin, xác nhận một lịch, gửi một file: làm luôn, đầu nhẹ hẳn."],a:"Tìm 1 việc tồn đọng mất dưới 2 phút và xử lý nó ngay bây giờ."},
+{id:"b9",o:9,t:"Thói quen mới bắt đầu từ 2 phút",q:"Thói quen phải được hình thành trước, rồi mới cải thiện được.",k:"hình thành",en:"“A habit must be established before it can be improved.”",s:"Thói quen nguyên tử, Chương 13",
+x:["Đây là quy tắc 2 phút kiểu Clear, khác nghĩa với bài trước: thói quen mới thì bắt đầu chỉ với 2 phút.","Không phải “đọc 1 cuốn sách/tuần”, mà “đọc 1 trang”. Không phải “chạy 5km”, mà “xỏ giày bước ra cửa”. Làm cho việc bắt đầu dễ tới mức buồn cười."],a:"Bấm đồng hồ 2 phút bên cạnh và đọc. Chỉ thế thôi."},
+{id:"b10",o:10,t:"Xây từ bên trong",q:"Muốn xây thứ gì lớn thì phải xây từ bên trong, từ tư duy.",k:"bên trong",en:"Điều Đôn ghi lại ở hội thảo WLS Bangkok",s:"Chia sẻ của ông bà Aleksey và Vera",
+x:["Điều Đôn nhớ nhất không phải thành tích, mà là nề nếp: mỗi tháng lên kế hoạch tập luyện từ mùng 1 tới ngày 21, tập thể dục đều hơn 7 năm.","Họ nghe audio và đọc sách mỗi ngày, cuối tuần giới thiệu một cuốn sách mới cho cả nhóm. Đọc sách không phải sở thích, nó là một phần của hệ thống."],a:"Chọn cuốn sách tiếp theo m sẽ đọc sau cuốn hiện tại và ghi tên vào ô bên dưới."},
+{id:"b11",o:11,t:"Mỗi hành động là một lá phiếu",q:"Mỗi hành động là một lá phiếu cho con người m muốn trở thành.",k:"lá phiếu",en:"“Every action you take is a vote for the type of person you wish to become.”",s:"Thói quen nguyên tử, Chương 2",
+x:["Chương 2 đổi câu hỏi: đừng hỏi “mình muốn đạt gì”, hãy hỏi “mình muốn trở thành người thế nào”.","Đọc 1 trang là 1 phiếu cho “mình là người đọc sách”. Không cần thắng tuyệt đối, chỉ cần đa số phiếu."],a:"Viết 1 câu: “Mình là người …”. Rồi làm 1 việc nhỏ chứng minh câu đó."}
+];
+const T={
+nhe:{first:["Ngày đầu tiên nè. Đọc 1 trang, điểm danh là xong.","Chào m tới hội 1%. Ở đây chỉ cần làm đều."],
+early:["Còn sớm, rảnh thì đọc luôn 2 phút cho nhẹ đầu nha.","Hôm nay chọn 1 trang thôi, nhẹ nhàng mà đều.","Làm sớm thì tối thảnh thơi. Thử không?"],
+late:["Tới giờ đọc rồi nè. 2 phút thôi.","Nhắc nhẹ: sách đang đợi m đó.","Mở sách ra, 1 trang là đủ tính hôm nay."],
+night:["Muộn rồi, đọc 1 trang rồi ngủ nha.","Còn kịp giữ chuỗi đó, 2 phút thôi."],
+broke:["Lỡ mất chuỗi rồi, không sao. Bắt đầu lại từ hôm nay.","Một ngày lỡ không xoá được công sức trước đó. Làm tiếp nha."],
+saved:["Hôm qua m lỡ, thẻ miễn tử đã giữ chuỗi giùm. Hôm nay làm bù nha.","Chuỗi vẫn còn nhờ thẻ miễn tử. Hôm nay mình làm lại nha."],
+done:["Xong rồi, giỏi lắm. Mai gặp lại.","+1% hôm nay. Nghỉ ngơi đi nha.","Đều đặn là đỉnh nhất rồi."]},
+gat:{first:["Ngày đầu tiên. Bấm 2 phút, đọc 1 trang, điểm danh. Bắt đầu lãi kép thôi.","Chào mừng tới câu lạc bộ 1%. Ở đây không ai làm lớn, chỉ làm đều."],
+early:["Còn sớm, nhưng 2 phút thôi mà. Làm luôn cho nhẹ đầu, để tối khỏi bị t réo.","Sáng giờ lướt reels bao lâu rồi? 1 trang sách mất có 2 phút thôi.","Mục tiêu ai cũng có. Cái m thiếu là 2 phút hôm nay. Gét gô.","Làm sớm là thắng sớm. Để tối là bắt đầu kiếm cớ."],
+late:["Tới giờ rồi đó ông nội. Lướt TikTok được 2 tiếng mà 1 trang sách khum đọc nổi hả?","Ủa alo? Giờ đọc sách mà m đang làm gì vậy?","1% đi xuống đang gõ cửa. Mở sách ra trước khi nó vào nhà.","Hệ thống của m hôm nay đang flop nặng. 2 phút thôi, cứu được, làm liền.","Người ta giữ nề nếp cả trăm năm, m không giữ nổi 1 trang à?"],
+night:["Ét o ét. Gần hết ngày rồi mà chưa điểm danh. 1 trang thôi rồi đi ngủ.","Đêm rồi, t nói ngắn: mở sách, 1 trang, điểm danh, ngủ.","Mai m sẽ cảm ơn m của tối nay. Hoặc chửi. Chọn đi."],
+broke:["Streak toang rồi. Viên đá chưa tan đâu, chỉ là m ngừng hâm nóng. Làm lại từ hôm nay.","Mất chuỗi rồi nha. Buồn 3 giây thôi, rồi đọc 1 trang để mở chuỗi mới.","Bỏ 1 ngày là tai nạn. Bỏ 2 ngày là bắt đầu thói quen lười. Đừng để tới ngày 3."],
+saved:["Hôm qua m trốn học, thẻ miễn tử gánh còng lưng. Hôm nay đừng để nó gánh nữa.","Chuỗi còn sống là nhờ thẻ miễn tử, không phải nhờ m. Đọc đi."],
+done:["Slay. Điểm danh rồi. Mai nhớ quay lại, đừng để t phải réo.","Hôm nay +1%. Không ai thấy đâu, nhưng lãi kép thấy hết.","Real. Người kỷ luật sống vậy đó: không hoành tráng, chỉ đều.","Xong việc, đầu nhẹ tênh. Uống nước, ngủ sớm, mai đánh tiếp."]},
+bodoi:{first:["Nghe bố đời nói nè: ngày 1 ai cũng hăng. Để xem m trụ được tới ngày 7 không.","Mở app thì dễ. Mai mở lại mới khó. Chứng minh đi."],
+early:["Còn sớm mà chưa đọc thì cũng chưa có gì để tự hào đâu. Làm đi rồi hẵng lướt.","Người kỷ luật đọc xong rồi. M thì đang đọc câu chửi này. Thấy sai sai chưa?","2 phút. Ngắn hơn thời gian m chọn filter cho story.","Đừng có “tí nữa”. “Tí nữa” của m t biết rồi, là ngày mai."],
+late:["Quá giờ rồi. Kế hoạch 3 năm hoành tráng mà 1 trang sách còn để nợ, nghe có hợp lý không?","Ủa m đặt giờ đọc cho vui hả? Giờ tới rồi mà sách vẫn úp đó.","Thời gian không bỏ sót ngày nào. M thì bỏ hoài. Ai thắng, tự hiểu.","Lười cũng là 1 hệ thống. Và m đang vận hành nó rất trơn tru.","Đọc đi. Không ai cứu m khỏi phiên bản lười của m đâu, trừ m."],
+night:["Gần nửa đêm. Cái streak đang thoi thóp, m định đứng nhìn hả?","Lướt đủ rồi. Úp điện thoại, mở sách, 1 trang. Đi.","Mai thức dậy với streak 0 thì đừng có trách app nha."],
+broke:["Toang. Chuỗi về 0. Giờ chọn đi: làm lại hôm nay, hay chính thức thành người bỏ cuộc?","Mất chuỗi chưa phải thua. Mất luôn hôm nay mới là thua. Đứng dậy.","Ừ, m đã ngã. Ai cũng ngã. Khác nhau là ai đứng dậy trước khi hết ngày."],
+saved:["Thẻ miễn tử vừa cứu m 1 mạng. Lãng phí nữa là hết đồ cứu thân.","Hôm qua m bùng, hệ thống gánh. Hôm nay bùng tiếp thì hết người gánh."],
+done:["Được. Hôm nay m không làm t thất vọng. Mai tính tiếp.","Đọc rồi đó hả? Ok, công nhận. Đừng tự mãn, mai còn nữa.","Một ngày tử tế. Giữ vậy 66 ngày rồi nói chuyện tiếp.","Đỉnh nóc. Nhưng đỉnh nóc mỗi ngày mới gọi là đỉnh thật."]}};
+const MS={3:"3 ngày liền. Khởi động ổn rồi đó.",7:"7 ngày liền! Nhận 1 thẻ miễn tử. Tuần đầu là đoạn khó nhất, m qua rồi.",14:"14 ngày. Thêm 1 thẻ miễn tử vào túi.",21:"21 ngày. Bắt đầu thành nếp rồi đó.",30:"1 tháng không bỏ ngày nào. Kính.",66:"66 ngày, mức trung bình để 1 việc thành tự động theo nghiên cứu của Lally (UCL). Giờ nó là của m rồi.",100:"100 ngày. 1,01^100 ≈ 2,7. Huyền thoại sống.",200:"200 ngày. Không còn là thử nữa, đây là con người m rồi.",365:"365 ngày. 1,01^365 ≈ 37,78. Hết gì để chửi."};
+const IV=[1,3,7,14,30];
+const K="onepct-v1",$=i=>document.getElementById(i);
+const pad=n=>String(n).padStart(2,"0"),ds=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const plus=(s,n)=>ds(addD(pd(s),n));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>ds(new Date());
+let S={days:{},rem:"21:00",tone:"gat",rev:{}},extra=[],db=null,draft={note:"",pages:""},ri=0,rvOpen=false;
+function norm(v){const o={days:{},rem:"21:00",tone:"gat",rev:{}};if(!v||typeof v!=="object")return o;
+ if(v.days&&typeof v.days==="object")for(const[k,d]of Object.entries(v.days)){if(!/^\d{4}-\d\d-\d\d$/.test(k)||!d||typeof d!=="object")continue;const x=Object.assign({},d);if(!x.c&&typeof x.l==="number")x.c="b"+(x.l%B.length+1);o.days[k]=x}
+ if(typeof v.rem==="string"&&/^\d\d:\d\d$/.test(v.rem))o.rem=v.rem;if(T[v.tone])o.tone=v.tone;
+ if(v.rev&&typeof v.rev==="object")for(const[k,r]of Object.entries(v.rev))if(r&&typeof r.due==="string")o.rev[k]={b:Math.max(0,Math.min(4,r.b|0)),due:r.due};return o}
+try{S=norm(JSON.parse(localStorage.getItem(K)||"null"))}catch(e){}
+function cards(){const m=new Map();for(const c of B.concat(extra))if(!m.has(c.id))m.set(c.id,c);return[...m.values()].sort((a,b)=>a.o-b.o)}
+const byId=id=>cards().find(c=>c.id===id);
+function seen(){return new Set(Object.values(S.days).map(d=>d.c).filter(Boolean))}
+function todayCard(){const t=today(),d=S.days[t];if(d&&byId(d.c))return{c:byId(d.c),fresh:!S.days[t].old};
+ const s=seen(),all=cards(),n=all.find(c=>!s.has(c.id));if(n)return{c:n,fresh:true};
+ const due=all.filter(c=>S.rev[c.id]).sort((a,b)=>S.rev[a.id].due<S.rev[b.id].due?-1:1);return{c:due[0]||all[0],fresh:false}}
+function line(){const t=today(),keys=Object.keys(S.days).sort();const r={cur:0,best:0,fz:0,frozen:new Set(),score:0,missed:new Set(),gotFz:false};
+ if(!keys.length)return r;let d=keys[0];
+ while(d<=t){if(S.days[d]){r.cur++;if(r.cur%7===0&&r.fz<2){r.fz++;if(d===t)r.gotFz=true}r.score+=(100-r.score)*.1}
+  else if(d!==t){if(r.cur>0&&r.fz>0){r.fz--;r.frozen.add(d)}else{r.cur=0;r.missed.add(d);r.score*=.9}}
+  r.best=Math.max(r.best,r.cur);d=plus(d,1)}return r}
+function mood(L){const t=today(),y=plus(t,-1);if(S.days[t])return"done";if(!Object.keys(S.days).length)return"first";
+ if(L.frozen.has(y))return"saved";if(L.missed.has(y))return"broke";
+ const h=new Date(),[rh,rm]=S.rem.split(":").map(Number);if(h.getHours()>=23)return"night";return h.getHours()*60+h.getMinutes()>=rh*60+rm?"late":"early"}
+function roast(){const L=line(),m=mood(L),box=$("roastBox");const ms=m==="done"&&MS[L.cur];box.classList.toggle("party",!!ms);
+ if(ms&&ri===0){$("roast").textContent=ms;return}const a=T[S.tone][m],dn=Math.floor(pd(today())/864e5);$("roast").textContent=a[(dn+ri)%a.length]}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+ if(db)db.doc("progress/me").set(JSON.parse(JSON.stringify(S))).then(()=>{$("sync").textContent="Tiến độ đã lưu theo tài khoản, mở máy khác vẫn còn."}).catch(()=>{$("sync").textContent="Chưa lưu lên tài khoản được, tạm lưu trong trình duyệt này."})}
+function cloze(c){const q=c.q||"",k=c.k&&q.includes(c.k)?c.k:q.split(" ").sort((a,b)=>b.length-a.length)[0]||"";const i=q.indexOf(k);
+ return{h:esc(q.slice(0,i))+"<mark>"+"_".repeat(Math.max(3,Math.min(12,k.length)))+"</mark>"+esc(q.slice(i+k.length)),k}}
+function reviewCard(){const t=today(),d=S.days[t];if(!d)return null;if(d.r)return{c:byId(d.r.c),done:d.r};
+ const due=cards().filter(c=>c.id!==d.c&&S.rev[c.id]&&S.rev[c.id].due<=t).sort((a,b)=>S.rev[a.id].due<S.rev[b.id].due?-1:a.o-b.o);return due[0]?{c:due[0]}:null}
+function render(){
+ const t=today(),y=plus(t,-1),tc=todayCard(),c=tc.c,d=S.days[t],all=cards(),L=line();
+ const pos=all.indexOf(c)+1;$("lessonNo").textContent=(tc.fresh?"Bài mới ":"Ôn lại bài ")+pos+"/"+all.length+" · "+c.t;
+ $("qt").textContent=c.q;$("en").textContent=c.en||"";$("src").textContent="Nguồn: "+(c.s||"");
+ $("exp").innerHTML=(c.x||[]).map(p=>"<p>"+esc(p)+"</p>").join("");$("act").textContent=c.a||"";
+ $("ck").hidden=!!d;$("done").hidden=!d;
+ if(d){$("doneT").textContent="Đã điểm danh hôm nay"+(d.p?" · "+d.p+" trang":"")+".";$("doneN").textContent=d.n?"Rút ra: "+d.n:""}
+ const yd=S.days[y],yc=yd&&byId(yd.c);$("yq").hidden=!(yc&&yd.did===undefined);if(yc)$("yqA").textContent=yc.a;
+ const rv=reviewCard();$("rv").hidden=!rv;
+ if(rv&&rv.c){const z=cloze(rv.c);$("rvSrc").textContent=rv.c.t+" · "+(rv.c.s||"");$("rvQ").innerHTML=z.h;$("rvK").textContent=z.k;
+  $("rvShowRow").hidden=!!rv.done||rvOpen;$("rvAns").hidden=!!rv.done||!rvOpen;$("rvDone").hidden=!rv.done;
+  if(rv.done){$("rvQ").textContent=rv.c.q;const b=(S.rev[rv.c.id]||{}).b|0;$("rvDone").textContent=rv.done.ok?"Nhớ rồi. Thẻ này "+IV[b]+" ngày nữa quay lại.":"Quên, không sao. Mai hỏi lại thẻ này."}}
+ else if(d){$("rv").hidden=false;$("rvSrc").textContent="";$("rvQ").textContent="Hôm nay chưa có thẻ nào tới hạn ôn.";$("rvShowRow").hidden=true;$("rvAns").hidden=true;$("rvDone").hidden=true}
+ $("sk").textContent=L.cur;$("best").textContent=L.best;$("sc").textContent=Math.round(L.score);$("fz").textContent=L.fz;
+ $("nextFz").textContent=L.fz>=2?"Túi thẻ miễn tử đầy. Lỡ 1 ngày, thẻ tự cứu chuỗi.":"Còn "+(7-L.cur%7)+" ngày liền nữa là được thêm 1 thẻ miễn tử.";
+ $("tp").textContent=Object.values(S.days).reduce((a,x)=>a+(+x.p||0),0);
+ let h="";for(let k=29;k>=0;k--){const x=plus(t,-k);h+='<i class="'+(S.days[x]?"on":L.frozen.has(x)?"fz":"")+(k===0?" today":"")+'" title="'+x+'"></i>'}$("heat").innerHTML=h;
+ const n=Object.keys(S.days).length;$("curveT").textContent="Lãi kép của m: "+n+" ngày → 1,01^"+n+" = "+Math.pow(1.01,n).toFixed(2).replace(".",",");
+ $("curveN").textContent=n<365?"Còn "+(365-n)+" lần điểm danh nữa là chạm 37,78. Phép tính minh hoạ ý tưởng 1%, không phải đo lường thật.":"Qua mốc 365 rồi. Huyền thoại.";draw(n);
+ const s=seen(),done=all.filter(x=>s.has(x.id)).length;$("libBar").style.width=(100*done/all.length)+"%";
+ $("libN").textContent="Đã mở "+done+"/"+all.length+" bài. Mỗi lần điểm danh mở 1 bài mới; Mentor 21h thêm bài theo chương m đang đọc.";
+ $("lib").innerHTML=all.map((x,j)=>{const tag=x.id[0]==="b"?"":'<span class="tag">Mentor thêm</span>';return s.has(x.id)||x===c?'<details><summary>Bài '+(j+1)+": "+esc(x.t)+tag+"</summary><p><b>"+esc(x.q)+"</b></p>"+(x.x||[]).map(p=>"<p>"+esc(p)+"</p>").join("")+'<p class="note">'+esc(x.s)+"</p></details>":'<details class="lock"><summary tabindex="-1">Bài '+(j+1)+": khoá, điểm danh thêm để mở"+tag+"</summary></details>"}).join("");
+ for(const b of $("tone").children)b.setAttribute("aria-pressed",b.dataset.t===S.tone);$("rem").value=S.rem;roast()}
+function draw(n){const s=$("curve"),w=s.clientWidth||300,hh=140,M=365,ymax=Math.pow(1.01,M);n=n??Object.keys(S.days).length;
+ const X=d=>8+d/M*(w-16),Y=v=>hh-10-(v-1)/(ymax-1)*(hh-24);let p="";for(let d=0;d<=M;d+=5)p+=(d?"L":"M")+X(d).toFixed(1)+" "+Y(Math.pow(1.01,d)).toFixed(1);
+ const m=Math.min(n,M),cx=X(m),cy=Y(Math.pow(1.01,m));
+ s.innerHTML='<path d="'+p+'" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="3"/><circle cx="'+cx+'" cy="'+cy+'" r="8" fill="#ff5a1f"/><text x="'+Math.min(cx+12,w-90)+'" y="'+Math.max(cy-10,34)+'" font-size="13" fill="currentColor">m đang ở đây</text><text x="'+(w-8)+'" y="16" font-size="13" text-anchor="end" fill="currentColor">37,78 (ngày 365)</text>'}
+const ro=new ResizeObserver(()=>draw());ro.observe($("curve"));
+$("ck").addEventListener("submit",e=>{e.preventDefault();const t=today(),tc=todayCard();
+ S.days[t]={c:tc.c.id,n:$("note").value.trim().slice(0,300),p:Math.max(0,Math.min(500,parseInt($("pages").value)||0)),at:Date.now()};if(!tc.fresh)S.days[t].old=true;
+ if(!S.rev[tc.c.id])S.rev[tc.c.id]={b:0,due:plus(t,1)};$("note").value="";$("pages").value="";draft={note:"",pages:""};ri=0;rvOpen=false;save();render()});
+$("undo").addEventListener("click",()=>{const d=S.days[today()];if(d&&d.r&&d.r.prev)S.rev[d.r.c]=d.r.prev;delete S.days[today()];ri=0;save();render()});
+$("again").addEventListener("click",()=>{ri++;roast()});
+$("rem").addEventListener("change",()=>{if(/^\d\d:\d\d$/.test($("rem").value)){S.rem=$("rem").value;save();roast()}});
+$("tone").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.tone=b.dataset.t;ri=0;save();render()});
+$("yqY").addEventListener("click",()=>{S.days[plus(today(),-1)].did=true;save();render()});
+$("yqN").addEventListener("click",()=>{S.days[plus(today(),-1)].did=false;save();render();$("roast").textContent=S.tone==="nhe"?"Không sao, hôm nay làm bù nha.":"Hứa rồi không làm. Hôm nay làm bù đi, 2 phút thôi."});
+$("rvShow").addEventListener("click",()=>{rvOpen=true;render()});
+function grade(ok){const t=today(),rv=reviewCard();if(!rv||rv.done)return;const id=rv.c.id,prev=S.rev[id]?Object.assign({},S.rev[id]):null,b=ok?Math.min(4,((prev||{}).b|0)+1):0;
+ S.rev[id]={b,due:plus(t,ok?IV[b]:1)};S.days[t].r={c:id,ok,prev};rvOpen=false;save();render()}
+$("rvOk").addEventListener("click",()=>grade(true));$("rvNo").addEventListener("click",()=>grade(false));
+for(const id of["note","pages"])$(id).addEventListener("input",()=>{draft[id]=$(id).value});
+let left=120,tk=null;const fmt=()=>{$("tm").textContent=Math.floor(left/60)+":"+pad(left%60)};
+$("tmBtn").addEventListener("click",()=>{if(left<=0)return;if(tk){clearInterval(tk);tk=null;$("tmBtn").textContent="Tiếp tục";return}
+ $("tmBtn").textContent="Tạm dừng";tk=setInterval(()=>{left--;fmt();if(left<=0){clearInterval(tk);tk=null;$("tmBtn").textContent="Xong!";$("roast").textContent="2 phút xong. Thấy chưa, có khó đâu. Giờ điểm danh đi."}},1000)});
+$("tmRe").addEventListener("click",()=>{clearInterval(tk);tk=null;left=120;fmt();$("tmBtn").textContent="Bắt đầu"});
+let lastDay=today();setInterval(()=>{if(today()!==lastDay){lastDay=today();ri=0;render()}else roast()},60000);
+render();
+const h=window.claude?.hot;if(h){h.snapshot(()=>draft);h.ready(d=>{if(d&&(d.note||d.pages)&&!$("ck").hidden){$("note").value=d.note||"";$("pages").value=d.pages||"";draft={note:d.note||"",pages:d.pages||""}}})}
+function okCard(c){return c&&typeof c.id==="string"&&/^[a-z0-9-]{1,40}$/i.test(c.id)&&c.id[0]!=="b"&&typeof c.q==="string"&&typeof c.t==="string"}
+function cleanCard(c){return{id:c.id,o:Number(c.o)||1000,t:String(c.t).slice(0,120),q:String(c.q).slice(0,300),k:typeof c.k==="string"?c.k:"",en:typeof c.en==="string"?c.en.slice(0,300):"",s:typeof c.s==="string"?c.s.slice(0,160):"",x:Array.isArray(c.x)?c.x.slice(0,4).map(p=>String(p).slice(0,700)):[],a:typeof c.a==="string"?c.a.slice(0,300):""}}
+const local=()=>{$("sync").textContent="Đang lưu trong trình duyệt này."};
+if(window.claude?.use){$("sync").textContent="Đang kết nối tài khoản để lưu tiến độ...";const to=setTimeout(local,10000);
+ window.claude.use("db").then(x=>{if(!x){clearTimeout(to);local();return}db=x;
+  db.collection("cards").get().then(q=>{extra=q.docs.map(s=>Object.assign({id:s.id},s.data())).filter(okCard).map(cleanCard);render()}).catch(()=>{});
+  return db.doc("progress/me").get().then(s=>{clearTimeout(to);
+   if(s.exists){const v=norm(s.data()),loc=S;const m=norm(v);m.days=Object.assign({},loc.days,v.days);m.rev=Object.assign({},loc.rev,v.rev);
+    const more=Object.keys(m.days).length>Object.keys(v.days).length;S=m;render();if(more)save();else try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+    $("sync").textContent="Tiến độ lưu theo tài khoản, mở máy khác vẫn còn."}
+   else if(!s.metadata?.fromCache){if(Object.keys(S.days).length)save();else $("sync").textContent="Tiến độ lưu theo tài khoản, mở máy khác vẫn còn."}
+   else local()})}).catch(()=>{clearTimeout(to);local()})}
+else local();
+}
+</script>
+</body>
+</html>
